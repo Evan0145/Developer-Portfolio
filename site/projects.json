@@ -1,0 +1,106 @@
+{
+  "crypto": {
+    "name": "CryptoQuantLab",
+    "kind": "Quantitative research",
+    "tag": "Research prototype · Paper only",
+    "summary": "A research platform for perpetual futures that tracks when market data becomes usable, how experiments are evaluated, and which results can reach paper operations.",
+    "split": "The engineering problem is time. An input may exist in an archive long before a model could legitimately have seen it. Features, labels and validation windows each need their own as-of checks.",
+    "flow": [
+      "Historical market inputs",
+      "Point-in-time feature and label pipeline",
+      "Walk-forward evaluation and experiment registry",
+      "Read-only research dashboard and paper monitoring"
+    ],
+    "stack": "Python, DuckDB, Parquet, pandas, scikit-learn, LightGBM, FastAPI, React, TypeScript",
+    "proof": [
+      "The selected ML tests check prefix invariance, validation embargoes and settlement timing.",
+      "The web dashboard was built from source and opened on loopback with generated market rows. The capture shows the research interface on a fixture dataset."
+    ],
+    "limit": "This case covers research and paper workflows. The capture shows generated hourly bars. Production data volume and investment performance were outside the verified evidence.",
+    "next": "Ask Grok Build to map the timestamp contract across data ingestion, feature generation and fold construction. Give a reviewer agent the resulting diff and a small future-row perturbation test.",
+    "alt": "Cropped CryptoQuantLab browser capture showing four symbols and 8,640 generated hourly rows in test mode.",
+    "caption": "Cache summary from the running dashboard showing 8,640 generated hourly rows across four symbols. The cache identifier is masked.",
+    "verification": "119 selected Python tests, the repository rules check, and the React build passed locally. The remote CI run for the inspected revision failed at the pytest step.",
+    "width": 1400,
+    "height": 180,
+    "preview": "Cache summary · synthetic bars"
+  },
+  "sports": {
+    "name": "Sports Quant Lab",
+    "kind": "Sports data engineering",
+    "tag": "NBA data platform · Research foundation",
+    "summary": "An NBA research data platform that carries source provenance through ingestion, SQLite, a read-only API, and a browser workbench.",
+    "split": "Historical backfills and point-in-time snapshots support different claims. The application preserves that distinction, and classifies neutral or unknown venues without guessing home-court advantage.",
+    "flow": [
+      "Source snapshots and classification",
+      "Validated SQLite ingest with provenance",
+      "Read-only FastAPI endpoints",
+      "React games and provenance views"
+    ],
+    "stack": "Python, SQLite, FastAPI, React, TypeScript, Vite, Vitest, Playwright",
+    "proof": [
+      "The end-to-end fixture builder ran the actual ingestion path and created 66 synthetic games across two seasons. A separate isolated copy of the historical cache contained 11,979 games across ten seasons.",
+      "The repository records a separate Codex review of venue inference. The follow-up used the arena and city together to identify venues and made home-city tie handling deterministic."
+    ],
+    "limit": "The browser capture uses the project's deterministic test fixture. Historical coverage was measured separately on a local database copy. Predictive accuracy was outside this verification.",
+    "next": "Have one agent trace provenance into the API while another writes neutral-site and missing-data cases. Independently score whether the final patch preserves provenance and null semantics.",
+    "alt": "The Sports Quant Lab web application running against the synthetic games fixture.",
+    "caption": "The running games view uses the deterministic 66-game fixture. The banner distinguishes historical backfills from verified point-in-time evidence.",
+    "verification": "249 Python tests passed with 18 skips. All 37 frontend unit tests and all 37 Chromium end-to-end tests passed. The reviewed remote CI run passed its Python, web, and fixture-based browser jobs.",
+    "width": 1400,
+    "height": 840,
+    "preview": "Game browser · 66 synthetic games"
+  },
+  "daykeep": {
+    "name": "Daykeep",
+    "kind": "Personal productivity",
+    "tag": "Web application · Local verification",
+    "summary": "A subscription and task manager that turns renewal dates and recurring work into reminders, while tracking subscription estimates and recorded payments separately.",
+    "split": "Reminder jobs must survive retries and interrupted workers. The API and worker share a modular backend, and dispatch validates claim ownership as jobs move through the queue.",
+    "flow": [
+      "React task and subscription workspace",
+      "FastAPI modules and session boundary",
+      "SQLAlchemy persistence and durable reminder jobs",
+      "Scheduler and dispatcher worker"
+    ],
+    "stack": "Python, FastAPI, SQLAlchemy, Alembic, SQLite, PostgreSQL support, React, TypeScript, Vite",
+    "proof": [
+      "Selected backend tests covered reminder-worker reliability, subscription payments and recurring tasks. Frontend component tests and the production build also ran locally.",
+      "The capture uses a fresh isolated database, a demo account and fictitious subscription records posted through the actual API."
+    ],
+    "limit": "The evidence covers a local SQLite session. It does not establish production deployment, notification delivery, email synchronization, or PostgreSQL parity.",
+    "next": "Give Grok Build a cross-module reminder retry task with clock-controlled fixtures. Have an independent reviewer check ownership, idempotency and duplicate-notification regressions.",
+    "alt": "The running Daykeep subscriptions screen populated with fictitious subscriptions.",
+    "caption": "The running subscriptions view shows fictitious services, prices and renewal dates. The demo account identifier is masked.",
+    "verification": "18 selected Python tests and 13 frontend tests passed. The frontend production build passed.",
+    "width": 1400,
+    "height": 840,
+    "preview": "Renewal tracking · fictitious records"
+  },
+  "swipe": {
+    "name": "SwipeVault Lite",
+    "kind": "Mobile product engineering",
+    "tag": "Flutter app · Browser demo",
+    "summary": "A swipe-based photo triage app that keeps a recoverable review queue before a supported device asks for deletion confirmation.",
+    "split": "A swipe and a device deletion carry different guarantees. The app tracks local review state and only advances items when the library adapter can confirm the reported result.",
+    "flow": [
+      "Photo-library adapter or bundled demo library",
+      "Riverpod cleaner state and swipe actions",
+      "Drift local review state and undo queue",
+      "Platform confirmation and result reconciliation"
+    ],
+    "stack": "Flutter, Dart, Riverpod, Drift, SQLite, photo_manager",
+    "proof": [
+      "The committed state-machine suite covers undo, queue order, partial confirmation and permission changes.",
+      "The browser demo runs the real Flutter UI using the built-in mock album, with no personal photo library connected."
+    ],
+    "limit": "Native permissions, cloud-backed thumbnails, and OS deletion prompts require a physical device or supported simulator. The browser capture shows the demo flow.",
+    "next": "Use an isolated mock adapter to evaluate Grok Build on gesture recovery and partial confirmation. Review state transitions separately from the widget patch.",
+    "alt": "The SwipeVault Lite browser demo at a mobile viewport, showing a photo-review card.",
+    "caption": "The running Flutter web UI uses its built-in mock album. The controls queue a photo for review, undo an action or keep a photo.",
+    "verification": "54 Flutter tests and a fresh web build passed locally. The reviewed remote iOS job passed analysis, tests, and unsigned packaging. The capture is from the freshly built web app.",
+    "width": 430,
+    "height": 900,
+    "preview": "Photo triage · bundled mock album"
+  }
+}
